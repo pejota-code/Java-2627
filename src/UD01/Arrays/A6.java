@@ -3,7 +3,7 @@ package UD01.Arrays;
 import java.util.Scanner;
 
 public class A6 {
-    public static void main(String[] args) {
+    static void main() {
         Scanner sc = new Scanner(System.in);
         int[] arr = new int[9];
         for (int i = 0; i < arr.length; i++) {

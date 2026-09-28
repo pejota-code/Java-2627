@@ -1,7 +1,7 @@
 package UD01.Arrays;
 
 public class A2 {
-    public static void main(String[] args) {
+    static void main() {
         char[] x = new char[10];
         x[0] = 'a';
         x[1] = 'x';

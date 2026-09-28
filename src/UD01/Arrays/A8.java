@@ -3,7 +3,7 @@ package UD01.Arrays;
 import java.util.Scanner;
 
 public class A8 {
-    public static void main(String[] args) {
+    static void main() {
         Scanner sc = new Scanner(System.in);
         int P;
         int Q;

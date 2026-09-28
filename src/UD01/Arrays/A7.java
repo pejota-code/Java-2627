@@ -3,7 +3,7 @@ package UD01.Arrays;
 import java.util.Scanner;
 
 public class A7 {
-    public static void main(String[] args) {
+    static void main() {
         Scanner sc = new Scanner(System.in);
         System.out.println("Introduce un valor para N:");
         int N = sc.nextInt();

@@ -1,7 +1,7 @@
 package UD01.Arrays;
 
 public class A10 {
-    public static void main(String[] args) {
+    static void main() {
         int[] array = new int[100];
         int[] array2 = new int[100];
 

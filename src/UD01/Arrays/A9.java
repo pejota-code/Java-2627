@@ -3,7 +3,7 @@ package UD01.Arrays;
 import java.util.Random;
 
 public class A9 {
-    public static void main(String[] args) {
+    static void main() {
         Random rand = new Random();
         int[] numeros = new int[19];
         int[] cuadrados = new int[19];

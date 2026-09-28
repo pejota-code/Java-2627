@@ -1,7 +1,7 @@
 package UD01.Arrays;
 
 public class A1 {
-    public static void main(String[] args) {
+    static void main() {
         int[] n = new int[12];
         n[0] = 39;
         n[1] = -2;
