@@ -1,7 +1,6 @@
 package UD01.Arrays_II;
 
 import java.util.Random;
-import java.util.Scanner;
 
 public class A6 {
     static void main() {
