@@ -5,9 +5,10 @@ import java.util.Random;
 public class A6 {
     static void main() {
         Random rand = new Random();
-        int[][] notas = new int [4][5];
+        int[][] notas = new int[4][5];
 
         for (int i = 0; i < notas.length; i++) {
+            System.out.print("Alumno " + (i + 1) + "\t");
             for (int j = 0; j < notas[i].length; j++) {
                 notas[i][j] = rand.nextInt(1, 11);
                 System.out.print(notas[i][j] + "\t");
