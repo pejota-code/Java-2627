@@ -1,4 +1,4 @@
-package UD01.Arrays;
+package UD01.Arrays_I;
 
 import java.util.Scanner;
 
