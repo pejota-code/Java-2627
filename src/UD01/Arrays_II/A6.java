@@ -15,10 +15,11 @@ public class A6 {
             }
             System.out.println();
         }
-        int maximo = 0;
-        int minimo = 10;
-        int suma = 0;
+
         for (int i = 0; i < notas.length; i++) {
+            int maximo = 0;
+            int minimo = 10;
+            int suma = 0;
             System.out.println("Alumno " + (i + 1) + ": ");
             for (int j = 0; j < notas[i].length; j++) {
                 if (notas[i][j] > maximo) {
@@ -29,7 +30,7 @@ public class A6 {
                 }
                 suma += notas[i][j];
             }
-            int media = suma / maximo;
+            int media = suma / notas[i].length;
             System.out.println("\t-Nota minima: " + minimo);
             System.out.println("\t-Nota maxima: " + maximo);
             System.out.println("\t-Nota media: " + media);

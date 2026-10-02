@@ -5,7 +5,7 @@ import java.util.Random;
 public class A5 {
     static void main() {
         Random rand = new Random();
-        int [][] arr= new int[5][6];
+        int[][] arr = new int[5][6];
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 5; j++) {
                 arr[i][j] = rand.nextInt(10);
