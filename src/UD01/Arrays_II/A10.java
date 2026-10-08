@@ -39,27 +39,34 @@ public class A10 {
                 System.out.println("Lo siento, no admitimos grupos de " + comensales
                         + ", haga grupos de 4 personas como máximo e intente de nuevo");
             } else {
+                int i = 0;
                 boolean salir = false;
-                while (!salir) {
-                    for (int j = 0; j < mesas.length; j++) {
-                        if (mesas[j] == 0) {
-                            System.out.println("Por favor, sientense en la mesa numero " + (j + 1));
-                            mesas[j] = comensales;
-                            salir = true;
-                        } else if (mesas[j] + comensales < 4) {
-                            System.out.println("Tendran que compartir mesa, por favor sientense en la mesa numero " + (j + 1));
-                            mesas[j] = comensales;
-                            salir = true;
-                        } else {
-                            System.out.println("Lo siento, en este momento no queda sitio");
-                            salir = true;
-                        }
+
+                while (!salir && i < mesas.length) {
+                    if (mesas[i] == 0) {
+                        System.out.println("Por favor, sientense en la mesa numero " + (i + 1));
+                        mesas[i] = comensales;
+                        salir = true;
                     }
+                    i++;
                 }
 
+                i = 0;
+                while (!salir && i < mesas.length) {
+                    if (mesas[i] + comensales <= 4) {
+                        System.out.println("Tendran que compartir mesa, por favor sientense en la mesa numero " + (i + 1));
+                        mesas[i] += comensales;
+                        salir = true;
+                    }
+                    i++;
+                }
+
+                if (!salir) {
+                    System.out.println("Lo siento, en este momento no queda sitio");
+                }
+                mostrarMesas(mesas);
+                System.out.println();
             }
-            mostrarMesas(mesas);
-            System.out.println();
         } while (comensales != -1);
     }
 }
