@@ -9,7 +9,7 @@ public class Tablero {
     private int columnaTesoro;
     private int filaMina;
     private int columnaMina;
-    private int jugadasRestantes = 14;
+    private int jugadasRestantes = 12;
 
     public Tablero() {
         System.out.println("Generando tablero...");
@@ -81,14 +81,17 @@ public class Tablero {
     public boolean leerJugada(int fila, int columna) {
         if (fila == filaTesoro && columna == columnaTesoro) {
             System.out.println("Has encontrado el tesoro!");
+            System.out.println();
             return true;
         } else if (fila == filaMina && columna == columnaMina) {
             System.out.println("BOOOM! Has explotado!");
             System.out.println("Las coordenadas del tesoro eran: " + filaTesoro + "," + columnaTesoro);
+            System.out.println();
             return true;
         } else {
             jugadasRestantes--;
             System.out.println("Incorrecto, sigue intentando.");
+            System.out.println();
             if (jugadasRestantes == 0) {
                 System.out.println("Te has quedado sin jugadas, has perdido!");
                 System.out.println("Las coordenadas del tesoro eran: " + filaTesoro + "," + columnaTesoro);
