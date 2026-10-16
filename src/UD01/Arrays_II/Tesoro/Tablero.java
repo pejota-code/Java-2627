@@ -121,7 +121,7 @@ public class Tablero {
 
         for (int i = 0; i < casillas.length; i++) {
             for (int j = 0; j < casillas[i].length; j++) {
-                sb.append("[" + casillas[i][j] + "]");
+                sb.append("[").append(casillas[i][j]).append("]");
             }
             sb.append("\n");
         }
