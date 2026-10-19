@@ -32,5 +32,5 @@ public class Main {
             terminado = tablero.leerJugada(fila, columna);
         } while (!terminado);
     }
-
+    
 }
