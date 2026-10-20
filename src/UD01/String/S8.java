@@ -1,6 +1,5 @@
 package UD01.String;
 
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class S8 {
@@ -13,10 +12,15 @@ public class S8 {
         } while (cad.isEmpty());
         String[] palabras = cad.split(" ");
 
-        for (int i = 0; i < palabras.length; i++) {
-            palabras[i].substring(0).toUpperCase();
-        }
 
-        System.out.println(Arrays.toString(palabras));
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < palabras.length; i++) {
+           palabras[i] = palabras[i].substring(0,1).toUpperCase()+palabras[i].substring(1);
+
+           sb.append(palabras[i]).append(" ");
+        }
+        sb.toString().trim();
+
+        System.out.println(sb);
     }
 }
