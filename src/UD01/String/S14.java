@@ -3,7 +3,7 @@ package UD01.String;
 import java.util.Scanner;
 
 public class S14 {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("introduce un DNI (8 numeros y una letra)");
         String dni = sc.nextLine().toUpperCase().trim();
