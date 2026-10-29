@@ -109,7 +109,7 @@ public class PruebaMetodos {
     }
 
     static int calcularMayor(int x, int y) {
-        int mayor = (int) Double.MIN_VALUE;
+        int mayor = 0;
         if (x > y) {
             mayor = x;
         } else {
