@@ -7,6 +7,7 @@ import java.util.Scanner;
 public class PruebaMetodos {
     static void main() {
         Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
 //        //1
 //        System.out.println("Introduce un texto");
 //        String txt = sc.nextLine();
@@ -54,16 +55,50 @@ public class PruebaMetodos {
 //        String texto = sc.nextLine();
 //        System.out.println(convertirPrimeraLetraMayusculas(texto));
 
-        //7
-        System.out.println("Introduce el primer numero");
-        int n1 = sc.nextInt();
-        System.out.println("Introduce el segundo numero");
-        int n2 = sc.nextInt();
-        if (n1 != n2) {
-            System.out.println(calcularMayor(n1, n2) + " es mayor");
-        } else {
-            System.out.println("Son iguales");
+//        //7
+//        System.out.println("Introduce el primer numero");
+//        int n1 = sc.nextInt();
+//        System.out.println("Introduce el segundo numero");
+//        int n2 = sc.nextInt();
+//        if (n1 != n2) {
+//            System.out.println(calcularMayor(n1, n2) + " es mayor");
+//        } else {
+//            System.out.println("Son iguales");
+//        }
+
+//        //8
+//        System.out.println("Introduzca un numero de 8 digitos");
+//        int num = sc.nextInt();
+//        sc.nextLine();
+//        System.out.println("Introduzca una letra");
+//        char letra = sc.nextLine().charAt(0);
+//        System.out.println(formarDNI(num, letra));
+
+//        //9
+//        System.out.println("Introduce el primer numero");
+//        int a = sc.nextInt();
+//        System.out.println("Introduce el segundo numero");
+//        int b = sc.nextInt();
+//        System.out.println("Introduce el tercer numero");
+//        int c = sc.nextInt();
+//
+//        boolean resultado = sonDiferentes(a, b, c);
+//        if (resultado) {
+//            System.out.println("Son diferentes");
+//        } else {
+//            System.out.println("Hay alguno repetido");
+//        }
+
+        //10
+        int [] a = new int[10];
+        for (int i = 0; i < a.length; i++) {
+            a[i] = rand.nextInt(100);
         }
+        for (int i = 0; i < a.length; i++) {
+            System.out.print(a[i] + " ");
+        }
+        System.out.println();
+        System.out.println("El numero mayor del array es "+ buscarMayor(a));
     }
 
     static void mostrarTextoMayusculas(String texto) {
@@ -117,5 +152,39 @@ public class PruebaMetodos {
         }
         return mayor;
     }
+
+    public static String formarDNI(int parteNumerica, char letra) {
+        Random rand = new Random();
+        String dni = String.valueOf(parteNumerica);
+        if (dni.length() < 8) {
+            do {
+                int numero = rand.nextInt(10000000, 99999999) ;
+                dni = String.valueOf(numero);
+            } while (dni.length() < 8);
+        }
+        if (dni.length() > 8) {
+            dni = dni.substring(0, 8);
+        }
+        dni = dni + "-" + Character.toUpperCase(letra);
+        return dni;
+    }
+
+    public static boolean sonDiferentes(int x, int y, int z){
+        if (x != y && x != z && y != z) {
+            return true;
+        }
+        return false;
+    }
+
+    public static int buscarMayor(int[] array){
+        int mayor=0;
+        for (int i = 0; i<array.length; i++){
+            if (array[i]>mayor){
+                mayor = array[i];
+            }
+        }
+        return mayor;
+    }
+
 
 }
