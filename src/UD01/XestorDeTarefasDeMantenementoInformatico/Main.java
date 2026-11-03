@@ -1,21 +1,25 @@
 package UD01.XestorDeTarefasDeMantenementoInformatico;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+    static Scanner sc = new Scanner(System.in);
+
     static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int opcion = -1;
+        ArrayList<String> tarefas = new ArrayList<>();
+        int opcion;
+
         do {
-            mostrarMenu();
-            opcion = sc.nextInt();
+            opcion = mostrarMenu();
 
             switch (opcion) {
                 case 1:
-                    engadirTarefa();
+                    engadirTarefa(tarefas);
                     break;
                 case 2:
-
+                    System.out.println(tarefas);
+                    break;
 
                 case 0:
                     System.out.println("Saliendo...");
@@ -25,7 +29,7 @@ public class Main {
         } while (opcion != 0);
     }
 
-    static void mostrarMenu() {
+    static int mostrarMenu() {
         System.out.println("====XESTOR DE TAREFAS DE MANTEMENTO INFORMATICO====");
         System.out.println("\t1. Engadir nova tarefa.");
         System.out.println("\t2. Revisar tarefa.");
@@ -37,8 +41,36 @@ public class Main {
         System.out.println("\n\t0. SALIR.");
 
         System.out.println("\nSelecciona una opcion:");
+        int opcion = sc.nextInt();
+        sc.nextLine();
+        return opcion;
     }
-    static void engadirTarefa() {
 
+    static void engadirTarefa(ArrayList<String> tarefas) {
+        System.out.print("Indique la tarea a añadir: ");
+        String titulo = sc.nextLine();
+        System.out.print("\nNombre de solicitante: ");
+        String nombre = sc.nextLine();
+        if (titulo.length() == 0 || nombre.length() == 0) {
+            System.out.println("\nLa descripción y el solicitante no pueden estar vacíos.");
+            return;
+        }
+        titulo = titulo.substring(0, 1).toUpperCase() + titulo.substring(1).toLowerCase();
+        nombre = CamelCase(nombre);
+
+        String tarefa = titulo + " | Solicitada por: " + nombre + " | Estado: PENDIENTE | Responsable: Ninguno";
+        tarefas.add(tarefa);
+        System.out.println("\nTarea añadida con éxito.");
+    }
+
+    static String CamelCase(String texto) {
+        String[] nome = texto.split(" ");
+        StringBuilder resultado = new StringBuilder();
+        for (int i = 0; i < nome.length; i++) {
+            nome[i] = nome[i].substring(0, 1).toUpperCase() + nome[i].substring(1).toLowerCase();
+            resultado.append(nome[i]).append(" ");
+        }
+
+        return resultado.toString().trim();
     }
 }
