@@ -7,7 +7,9 @@ public class Main {
     static Scanner sc = new Scanner(System.in);
 
     static void main(String[] args) {
-        ArrayList<String> tarefas = new ArrayList<>();
+        ArrayList<String> pendientes = new ArrayList<>();
+        ArrayList<String> enRevision = new ArrayList<>();
+        ArrayList<String> completadas = new ArrayList<>();;
         int opcion;
 
         do {
@@ -15,10 +17,10 @@ public class Main {
 
             switch (opcion) {
                 case 1:
-                    engadirTarefa(tarefas);
+                    engadirTarefa(pendientes);
                     break;
                 case 2:
-                    System.out.println(tarefas);
+                    revisarTarefa(pendientes, enRevision);
                     break;
 
                 case 0:
@@ -47,7 +49,7 @@ public class Main {
         return opcion;
     }
 
-    static void engadirTarefa(ArrayList<String> tarefas) {
+    static void engadirTarefa(ArrayList<String> pendientes) {
         System.out.print("Indique la tarea a añadir: ");
         String titulo = sc.nextLine();
         System.out.print("\nNombre de solicitante: ");
@@ -58,10 +60,28 @@ public class Main {
         }
         titulo = titulo.substring(0, 1).toUpperCase() + titulo.substring(1).toLowerCase();
         nombre = CamelCase(nombre);
-
-        String tarefa = titulo + " | Solicitada por: " + nombre + " | Estado: PENDIENTE | Responsable: Ninguno";
-        tarefas.add(tarefa);
+        String estado = "PENDIENTE";
+        String responsable = "nadie";
+        String tarefa = titulo + " | Solicitada por: " + nombre + " | Estado: " + estado + " | Responsable: " + responsable;
+        pendientes.add(tarefa);
         System.out.println("\nTarea añadida con éxito.");
+    }
+
+    static void revisarTarefa(ArrayList<String> pendientes, ArrayList<String> enRevision){
+        for (int i = 0; i < pendientes.size(); i++) {
+            System.out.println(i + ". " + pendientes.get(i));
+        }
+
+        System.out.println("Qué tarea quiere revisar?: ");
+        int numero= sc.nextInt();
+        sc.nextLine();
+        if (numero <0 || numero > pendientes.size()){
+            System.out.println("La tarea no existe");
+            return;
+        }
+
+        System.out.print("Indique su nombre: ");
+        String nombre = sc.nextLine();
     }
 
     static String CamelCase(String texto) {
