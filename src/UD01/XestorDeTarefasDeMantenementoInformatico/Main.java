@@ -9,7 +9,8 @@ public class Main {
     static void main(String[] args) {
         ArrayList<String> pendientes = new ArrayList<>();
         ArrayList<String> enRevision = new ArrayList<>();
-        ArrayList<String> completadas = new ArrayList<>();;
+        ArrayList<String> completadas = new ArrayList<>();
+        ;
         int opcion;
 
         do {
@@ -22,7 +23,15 @@ public class Main {
                 case 2:
                     revisarTarefa(pendientes, enRevision);
                     break;
-
+                case 3:
+                    completarTarefa(enRevision, completadas);
+                    break;
+                case 4:
+                    listarTarefas(pendientes, enRevision, completadas);
+                    break;
+                case 5:
+                    buscarTarefas(pendientes, enRevision, completadas);
+                    break;
                 case 0:
                     System.out.println("Saliendo...");
                     break;
@@ -54,7 +63,7 @@ public class Main {
         String titulo = sc.nextLine();
         System.out.print("\nNombre de solicitante: ");
         String nombre = sc.nextLine();
-        if (titulo.length() == 0 || nombre.length() == 0) {
+        if (titulo.isEmpty() || nombre.isEmpty()) {
             System.out.println("\nLa descripción y el solicitante no pueden estar vacíos.");
             return;
         }
@@ -67,21 +76,72 @@ public class Main {
         System.out.println("\nTarea añadida con éxito.");
     }
 
-    static void revisarTarefa(ArrayList<String> pendientes, ArrayList<String> enRevision){
+    static void revisarTarefa(ArrayList<String> pendientes, ArrayList<String> enRevision) {
         for (int i = 0; i < pendientes.size(); i++) {
             System.out.println(i + ". " + pendientes.get(i));
         }
 
         System.out.println("Qué tarea quiere revisar?: ");
-        int numero= sc.nextInt();
+        int numero = sc.nextInt();
         sc.nextLine();
-        if (numero <0 || numero > pendientes.size()){
+        if (numero < 0 || numero >= pendientes.size()) {
             System.out.println("La tarea no existe");
             return;
         }
 
         System.out.print("Indique su nombre: ");
         String nombre = sc.nextLine();
+
+        String tarefa = pendientes.remove(numero);
+        String nueva = tarefa.replace("PENDIENTE", "EN REVISIÓN").replace("nadie", nombre);
+        enRevision.add(nueva);
+    }
+
+    static void completarTarefa(ArrayList<String> enRevision, ArrayList<String> completadas) {
+        for (int i = 0; i < enRevision.size(); i++) {
+            System.out.println(i + ". " + enRevision.get(i));
+        }
+        System.out.println("Que tarea quiere revisar?");
+        int numero = sc.nextInt();
+        sc.nextLine();
+        if (numero < 0 || numero >= enRevision.size()) {
+            System.out.println("La tarea no existe");
+            return;
+        }
+
+        String tarefa = enRevision.remove(numero);
+        String nueva = tarefa.replace("EN REVISIÓN", "COMPLETADA");
+        completadas.add(nueva);
+    }
+
+    static void listarTarefas(ArrayList<String> pendientes, ArrayList<String> enRevision, ArrayList<String> completadas) {
+        System.out.println("---PENDIENTES---");
+        for (int i = 0; i < pendientes.size(); i++) {
+            System.out.println(i + ". " + pendientes.get(i));
+        }
+        System.out.println();
+        System.out.println("---EN REVISION---");
+        for (int i = 0; i < enRevision.size(); i++) {
+            System.out.println(i + ". " + enRevision.get(i));
+        }
+        System.out.println();
+        System.out.println("---COMPLETADAS---");
+        for (int i = 0; i < completadas.size(); i++) {
+            System.out.println(i + ". " + completadas.get(i));
+        }
+    }
+
+    static void buscarTarefas(ArrayList<String> pendientes, ArrayList<String> enRevision, ArrayList<String> completadas) {
+        System.out.println("Que tarea quieres buscar?:");
+        String palabra= sc.nextLine();
+
+        for (int i = 0; i < pendientes.size(); i++) {
+            String tarefa = pendientes.get(i);
+            String descripcion = tarefa.substring(0, tarefa.indexOf(" | "));
+            if (descripcion.contains(palabra)) {
+                System.out.println(tarefa);
+            }
+        }
     }
 
     static String CamelCase(String texto) {
