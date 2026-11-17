@@ -32,6 +32,12 @@ public class Main {
                 case 5:
                     buscarTarefas(pendientes, enRevision, completadas);
                     break;
+                case 6:
+                    filtrarPorUsuario(pendientes, enRevision, completadas);
+                    break;
+                case 7:
+                    resumen(pendientes, enRevision, completadas);
+                    break;
                 case 0:
                     System.out.println("Saliendo...");
                     break;
@@ -52,7 +58,7 @@ public class Main {
         System.out.println("\t7. Resumo.");
         System.out.println("\n\t0. SALIR.");
 
-        System.out.println("\nSelecciona una opcion:");
+        System.out.print("\nSelecciona una opcion: ");
         int opcion = sc.nextInt();
         sc.nextLine();
         return opcion;
@@ -91,6 +97,11 @@ public class Main {
 
         System.out.print("Indique su nombre: ");
         String nombre = sc.nextLine();
+        if (nombre.isEmpty()) {
+            System.out.println("...");
+            return;
+        }
+        nombre = CamelCase(nombre);
 
         String tarefa = pendientes.remove(numero);
         String nueva = tarefa.replace("PENDIENTE", "EN REVISIÓN").replace("nadie", nombre);
@@ -101,7 +112,7 @@ public class Main {
         for (int i = 0; i < enRevision.size(); i++) {
             System.out.println(i + ". " + enRevision.get(i));
         }
-        System.out.println("Que tarea quiere revisar?");
+        System.out.println("Que tarea quiere completar?");
         int numero = sc.nextInt();
         sc.nextLine();
         if (numero < 0 || numero >= enRevision.size()) {
@@ -133,15 +144,86 @@ public class Main {
 
     static void buscarTarefas(ArrayList<String> pendientes, ArrayList<String> enRevision, ArrayList<String> completadas) {
         System.out.println("Que tarea quieres buscar?:");
-        String palabra= sc.nextLine();
+        String palabra = sc.nextLine();
+        boolean encontrada = false;
 
         for (int i = 0; i < pendientes.size(); i++) {
             String tarefa = pendientes.get(i);
             String descripcion = tarefa.substring(0, tarefa.indexOf(" | "));
-            if (descripcion.contains(palabra)) {
+            if (descripcion.toLowerCase().contains(palabra.toLowerCase())) {
                 System.out.println(tarefa);
+                encontrada = true;
             }
         }
+        for (int i = 0; i < enRevision.size(); i++) {
+            String tarefa = enRevision.get(i);
+            String descripcion = tarefa.substring(0, tarefa.indexOf(" | "));
+            if (descripcion.toLowerCase().contains(palabra.toLowerCase())) {
+                System.out.println(tarefa);
+                encontrada = true;
+            }
+        }
+
+        for (int i = 0; i < completadas.size(); i++) {
+            String tarefa = completadas.get(i);
+            String descripcion = tarefa.substring(0, tarefa.indexOf(" | "));
+            if (descripcion.toLowerCase().contains(palabra.toLowerCase())) {
+                System.out.println(tarefa);
+                encontrada = true;
+            }
+        }
+
+        if (!encontrada) {
+            System.out.println("La tarea no existe");
+        }
+    }
+
+    static void filtrarPorUsuario(ArrayList<String> pendientes, ArrayList<String> enRevision, ArrayList<String> completadas) {
+        System.out.println("Que usuario quieres buscar?:");
+        String nombre = sc.nextLine();
+        boolean encontrada = false;
+        if (nombre.isEmpty()) {
+            System.out.print("...");
+            return;
+        }
+        nombre = CamelCase(nombre);
+
+        for (int i = 0; i < pendientes.size(); i++) {
+            String tarefa = pendientes.get(i);
+            if (tarefa.contains("Solicitada por: " + nombre + " |")) {
+                System.out.println(tarefa);
+                encontrada = true;
+            }
+        }
+        for (int i = 0; i < enRevision.size(); i++) {
+            String tarefa = enRevision.get(i);
+            if (tarefa.contains("Solicitada por: " + nombre + " |")) {
+                System.out.println(tarefa);
+                encontrada = true;
+            }
+        }
+
+        for (int i = 0; i < completadas.size(); i++) {
+            String tarefa = completadas.get(i);
+            if (tarefa.contains("Solicitada por: " + nombre + " |")) {
+                System.out.println(tarefa);
+                encontrada = true;
+            }
+        }
+
+        if (!encontrada) {
+            System.out.println("La tarea no existe");
+        }
+    }
+
+
+    static void resumen(ArrayList<String> pendientes, ArrayList<String> enRevision, ArrayList<String> completadas) {
+        System.out.println("Resumen de cantidad de tareas");
+
+        System.out.println("\t-Pendientes : " + pendientes.size() + " tareas.");
+        System.out.println("\t-En Revisión: " + enRevision.size() + " tareas.");
+        System.out.println("\t-Completadas: " + completadas.size() + " tareas");
+        System.out.println("TOTAL: " + (pendientes.size() + enRevision.size() + completadas.size()) + " tareas.");
     }
 
     static String CamelCase(String texto) {
