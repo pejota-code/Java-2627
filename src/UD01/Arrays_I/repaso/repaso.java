@@ -194,7 +194,7 @@ public class repaso {
                 }
             }
         } while (!nomeProducto.equalsIgnoreCase("FIN"));
-        System.out.println("\nTotal a pagar: " + carrito + "€");
+        System.out.println("\nTotal a pagar: " + carrito + "€"); n
     }
 }
 
