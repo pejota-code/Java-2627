@@ -8,7 +8,9 @@ public class repaso {
         //ejercicio2();
         //ejercicio3();
         //ejercicio4();
-        ProductosMaisUnidades();
+        //ProductosMaisUnidades();
+        //ActualizarProdutos();
+        CestaCompra();
     }
 
     private static void ejercicio1() {
@@ -83,7 +85,116 @@ public class repaso {
     private static void ProductosMaisUnidades() {
         String[] produtos = {"Pan", "Leite", "Iogures", "Aceite"};
         int[] cantidades = {0, 2, 4, 4};
+        int maximo = 0;
+        for (int i = 0; i < cantidades.length; i++) {
+            if (cantidades[i] > maximo) {
+                maximo = cantidades[i];
+            }
+        }
+        System.out.println("Produtos dos que hai máis unidades...");
+        for (int i = 0; i < cantidades.length; i++) {
+            if (cantidades[i] == maximo) {
+                System.out.println("\t" + produtos[i] + ": " + cantidades[i] + " unidades.");
+            }
+        }
+    }
 
+    private static void ActualizarProdutos() {
+        Scanner sc = new Scanner(System.in);
+        String[] produtos = {"Pan", "Leite", "Iogures", "Aceite"};
+        int[] cantidades = {0, 2, 3, 4};
 
+        System.out.println("Modificacion de stock...");
+        System.out.print("Introduzca el nombre de un producto: ");
+        String nomeProducto = sc.nextLine();
+
+        boolean encontrado = false;
+        int i = 0;
+
+        while (i < produtos.length && !produtos[i].equalsIgnoreCase(nomeProducto)) {
+            i++;
+        }
+
+        if (i < produtos.length) {
+            int cantidad;
+            do {
+                System.out.print("Introduce la nueva cantidad (0-100): ");
+                cantidad = sc.nextInt();
+                if (cantidad < 0 || cantidad > 100) {
+                    System.out.println("Error, numero invalido, intente de nuevo.");
+                } else {
+                    cantidades[i] = cantidad;
+                    System.out.println("Cantidad modificada...");
+                }
+            } while (cantidad < 0 || cantidad > 100);
+        } else {
+            System.out.println("Producto no encontrado");
+        }
+
+//        for (int i = 0; i < produtos.length; i++) {
+//            if (nomeProducto.equalsIgnoreCase(produtos[i])) {
+//                int cantidad;
+//                encontrado = true;
+//                do {
+//                    System.out.print("Introduce la nueva cantidad (0-100): ");
+//                    cantidad = sc.nextInt();
+//                    if (cantidad < 0 || cantidad > 100) {
+//                        System.out.println("Error, numero invalido, intente de nuevo.");
+//                    } else {
+//                        cantidades[i] = cantidad;
+//                        System.out.println("Cantidad modificada...");
+//                    }
+//                } while (cantidad < 0 || cantidad > 100);
+//            }
+//        }
+//       if (!encontrado){
+//           System.out.println("Producto no encontrado");
+//       }
+    }
+
+    private static void CestaCompra() {
+        Scanner sc = new Scanner(System.in);
+        String[] produtos = {"Pan", "Leite", "Iogures", "Aceite"};
+        int[] cantidades = {0, 2, 3, 4};
+        double[] prezos = {1.05, 1.12, 0.35, 7.50};
+        int i;
+
+        String nomeProducto;
+        boolean encontrado = false;
+        System.out.println("Lista de la compra...");
+        double carrito = 0;
+        do {
+            encontrado = false;
+            System.out.print("Nome do produto (FIN para rematar): ");
+            nomeProducto = sc.nextLine();
+            if (!nomeProducto.equalsIgnoreCase("FIN")) {
+                for (i = 0; i < produtos.length; i++) {
+                    if (nomeProducto.equalsIgnoreCase(produtos[i])) {
+                        encontrado = true;
+                    }
+                }
+                if (!encontrado) {
+                    System.out.println("Producto no encontrado...");
+                }else{
+                    if (cantidades[i] == 0) {
+                        System.out.println("No hay stock de este producto...");
+                    } else {
+                        int cantidad;
+                        do {
+                            System.out.print("Cantidad: ");
+                            cantidad = sc.nextInt();
+                            sc.nextLine();
+                            if (cantidad < 1 || cantidad > cantidades[i]) {
+                                System.out.println("Cantidad no valida...");
+                            }
+                        } while (cantidad < 1 || cantidad > cantidades[i]);
+                        cantidades[i] -= cantidad;
+                        carrito += (cantidad * prezos[i]);
+                    }
+                }
+            }
+        } while (!nomeProducto.equalsIgnoreCase("FIN"));
+        System.out.println("\nTotal a pagar: " + carrito + "€");
     }
 }
+
