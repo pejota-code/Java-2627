@@ -1,4 +1,4 @@
-package UD01.Arrays_I.repaso;
+package UD01.repaso;
 
 import java.util.Scanner;
 
@@ -10,7 +10,8 @@ public class repaso {
         //ejercicio4();
         //ProductosMaisUnidades();
         //ActualizarProdutos();
-        CestaCompra();
+        //CestaCompra();
+        Clientes();
     }
 
     private static void ejercicio1() {
@@ -108,9 +109,7 @@ public class repaso {
         System.out.print("Introduzca el nombre de un producto: ");
         String nomeProducto = sc.nextLine();
 
-        boolean encontrado = false;
         int i = 0;
-
         while (i < produtos.length && !produtos[i].equalsIgnoreCase(nomeProducto)) {
             i++;
         }
@@ -130,7 +129,7 @@ public class repaso {
         } else {
             System.out.println("Producto no encontrado");
         }
-
+//        boolean encontrado = false;
 //        for (int i = 0; i < produtos.length; i++) {
 //            if (nomeProducto.equalsIgnoreCase(produtos[i])) {
 //                int cantidad;
@@ -157,25 +156,21 @@ public class repaso {
         String[] produtos = {"Pan", "Leite", "Iogures", "Aceite"};
         int[] cantidades = {0, 2, 3, 4};
         double[] prezos = {1.05, 1.12, 0.35, 7.50};
-        int i;
 
         String nomeProducto;
-        boolean encontrado = false;
+
         System.out.println("Lista de la compra...");
         double carrito = 0;
         do {
-            encontrado = false;
             System.out.print("Nome do produto (FIN para rematar): ");
             nomeProducto = sc.nextLine();
             if (!nomeProducto.equalsIgnoreCase("FIN")) {
-                for (i = 0; i < produtos.length; i++) {
-                    if (nomeProducto.equalsIgnoreCase(produtos[i])) {
-                        encontrado = true;
-                    }
+                int i = 0;
+                while (i < produtos.length && !produtos[i].equalsIgnoreCase(nomeProducto)) {
+                    i++;
                 }
-                if (!encontrado) {
-                    System.out.println("Producto no encontrado...");
-                }else{
+
+                if (i < produtos.length) {
                     if (cantidades[i] == 0) {
                         System.out.println("No hay stock de este producto...");
                     } else {
@@ -189,12 +184,41 @@ public class repaso {
                             }
                         } while (cantidad < 1 || cantidad > cantidades[i]);
                         cantidades[i] -= cantidad;
-                        carrito += (cantidad * prezos[i]);
+                        carrito += cantidad * prezos[i];
                     }
+                } else {
+                    System.out.println("Producto no encontrado...");
                 }
             }
         } while (!nomeProducto.equalsIgnoreCase("FIN"));
-        System.out.println("\nTotal a pagar: " + carrito + "€"); n
+        System.out.printf("Total a pagar: %.2f€%n", carrito);
+    }
+
+    private static void Clientes() {
+        String listaClientes = "juan garcía, 1234, juan@gmail.com;" +
+                "María pérez, 5678, maria@gmail.com";
+
+        String[][] tablaClientes;
+
+        String[] clientes = listaClientes.split(";");
+
+        tablaClientes = new String[clientes.length][3];
+        for (int i = 0; i < tablaClientes.length; i++) {
+            String[] datos = clientes[i].split(",");
+            for (int j = 0; j < tablaClientes[i].length; j++) {
+                tablaClientes[i][j] = datos[j].trim();
+            }
+            tablaClientes[i][0] = tablaClientes[i][0].toUpperCase();
+            tablaClientes[i][2] = tablaClientes[i][2].toLowerCase();
+        }
+
+        System.out.println("Analizando lista de clientes...");
+        System.out.println("Lista de clientes creada:\n");
+        for (int i = 0; i < tablaClientes.length; i++) {
+            System.out.println("Nome: " + tablaClientes[i][0]
+                    + "  Identificador: " + tablaClientes[i][1]
+                    + "  Email: " + tablaClientes[i][2]);
+        }
     }
 }
 
