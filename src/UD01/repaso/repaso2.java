@@ -4,10 +4,9 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class repaso2 {
-    static Scanner sc = new Scanner(System.in);
     static void main() {
         //validarContrasinal();
-        //ahorcado();
+        ahorcado();
     }
 
     private static void validarContrasinal() {
@@ -73,6 +72,7 @@ public class repaso2 {
 
     private static void ahorcado() {
         String[] palabra = {"ORDENADOR", "PROGRAMACION", "ALGORITMO", "VARIABLE", "BUCLE"};
+        Scanner sc = new Scanner(System.in);
         Random rand = new Random();
         int vidas = 6;
         boolean resuelto = false;
@@ -119,6 +119,4 @@ public class repaso2 {
             System.out.println("Derrota! La palabra era: " + palabraSeleccionada);
         }
     }
-
-
 }
