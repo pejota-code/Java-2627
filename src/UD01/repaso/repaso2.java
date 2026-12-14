@@ -76,7 +76,7 @@ public class repaso2 {
         Random rand = new Random();
         int vidas = 6;
         boolean resuelto = false;
-        String palabraSeleccionada = palabra[rand.nextInt(5)];
+        String palabraSeleccionada = palabra[rand.nextInt(0,6)];
         System.out.println("Comienza el juego del ahorcado!");
         char[] progreso = new char[palabraSeleccionada.length()];
         for (int i = 0; i < progreso.length; i++) {

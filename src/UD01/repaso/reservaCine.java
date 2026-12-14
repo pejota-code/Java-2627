@@ -7,7 +7,7 @@ public class reservaCine {
 
     static void main() {
         char[][] sala = new char[5][6];
-        for (int i = 0; i < sala.length; i++) {        // aquí
+        for (int i = 0; i < sala.length; i++) {
             for (int j = 0; j < sala[i].length; j++) {
                 sala[i][j] = 'L';
             }
@@ -28,7 +28,7 @@ public class reservaCine {
                     reservaGrupo(sala);
                     break;
                 case 4:
-//                    consultaEstadisticas(sala);
+                    consultaEstadisticas(sala);
                     break;
                 case 5:
                     System.out.println("Saliendo...");
@@ -109,19 +109,58 @@ public class reservaCine {
                 System.out.println("Fila no válida");
             } else if (personas < 2 || personas > 6) {
                 System.out.println("Numero de personas no valido, deben ser entre 2 y 6");
-//            } else if () {
-//                System.out.println("La fila no esta disponible");
             } else {
-
-                reservada = true;
-                System.out.println("Butaca reservada correctamente...");
+                int contador = 0;
+                for (int i = 0; i < sala[0].length && !reservada; i++) {
+                    if (sala[fila - 1][i] == 'L') {
+                        contador++;
+                    } else {
+                        contador = 0;
+                    }
+                    if (contador == personas) {
+                        for (int j = i - personas + 1; j <= i; j++) {
+                            sala[fila - 1][j] = 'X';
+                        }
+                        reservada = true;
+                        System.out.println("Butaca reservada correctamente...");
+                    }
+                }
+                if (!reservada) {
+                    System.out.println("La fila no tiene espacio suficiente");
+                }
             }
 
         } while (!reservada);
         sc.nextLine();
     }
 
-//    static void consultaEstadisticas(char[][] sala) {
-//        System.out.println("hola");
-//    }
+    static void consultaEstadisticas(char[][] sala) {
+        System.out.println("Estadisticas de la sala...");
+        int totalButacas = sala.length * sala[0].length;
+        System.out.println("\tTotal de butacas: " + totalButacas);
+
+        int entradasVendidas = 0;
+        int butacasLibres = 0;
+        for (int i = 0; i < sala.length; i++) {
+            for (int j = 0; j < sala[i].length; j++) {
+                if (sala[i][j] == 'X') {
+                    entradasVendidas++;
+                } else {
+                    butacasLibres++;
+                }
+            }
+        }
+        System.out.println("\tEntradas vendidas: " + entradasVendidas);
+        System.out.println("\tButacas libres: " + butacasLibres);
+
+        double porcentaje = entradasVendidas * 100.0 / totalButacas;
+        System.out.printf("\tPorcentaje de ocupacion: %.2f%%%n", porcentaje);
+
+        double precio = 7.50;
+        System.out.printf("\tPrecio por entrada: %.2f€%n", precio);
+
+        double recaudacion = entradasVendidas * precio;
+        System.out.printf("\tRecaudacion total: %.2f€%n", recaudacion);
+        System.out.println();
+    }
 }
