@@ -28,7 +28,7 @@ public class reservaCine {
                     reservaGrupo(sala);
                     break;
                 case 4:
-                    consultaEstadisticas(sala);
+//                    consultaEstadisticas(sala);
                     break;
                 case 5:
                     System.out.println("Saliendo...");
@@ -109,8 +109,8 @@ public class reservaCine {
                 System.out.println("Fila no válida");
             } else if (personas < 2 || personas > 6) {
                 System.out.println("Numero de personas no valido, deben ser entre 2 y 6");
-            } else if () {
-                System.out.println("La fila no esta disponible");
+//            } else if () {
+//                System.out.println("La fila no esta disponible");
             } else {
 
                 reservada = true;
@@ -121,7 +121,7 @@ public class reservaCine {
         sc.nextLine();
     }
 
-    static void consultaEstadisticas(char[][] sala) {
-
-    }
+//    static void consultaEstadisticas(char[][] sala) {
+//        System.out.println("hola");
+//    }
 }
